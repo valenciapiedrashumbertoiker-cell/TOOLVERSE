@@ -1,0 +1,526 @@
+package com.example.core.model
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoFixHigh
+import androidx.compose.material.icons.rounded.Badge
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.CurrencyExchange
+import androidx.compose.material.icons.rounded.DataObject
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.FormatListNumbered
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Percent
+import androidx.compose.material.icons.rounded.PersonSearch
+import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
+import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.SmartDisplay
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Straighten
+import androidx.compose.material.icons.rounded.Summarize
+import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Title
+import androidx.compose.material.icons.rounded.Transform
+import androidx.compose.material.icons.rounded.TrendingUp
+
+object ToolRegistry {
+
+    val allTools: List<ToolDefinition> = listOf(
+        // ─── CREATOR TOOLS (6) ───
+        ToolDefinition(
+            id = "channel_analyzer",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.BarChart,
+            nameEn = "Channel Analyzer",
+            nameEs = "Analizador de Canal",
+            shortDescEn = "Inspect channel overview with clearly labeled demo stats & API setup.",
+            shortDescEs = "Revisa métricas de canal con datos demo identificados y config API.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.DEMO, ToolBadge.SETUP),
+            isTrending = true,
+            popularityOrder = 5,
+            newestOrder = 20,
+            relatedIds = listOf("channel_comparator", "video_analyzer", "creator_growth_calc"),
+        ),
+        ToolDefinition(
+            id = "video_analyzer",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.SmartDisplay,
+            nameEn = "Video Analyzer",
+            nameEs = "Analizador de Vídeo",
+            shortDescEn = "Parse YouTube URLs and review video metadata or demo preview.",
+            shortDescEs = "Extrae ID de vídeos de YouTube y analiza metadatos o vista demo.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.DEMO, ToolBadge.SETUP),
+            popularityOrder = 14,
+            newestOrder = 22,
+            relatedIds = listOf("video_title_analyzer", "thumbnail_checker", "channel_analyzer"),
+        ),
+        ToolDefinition(
+            id = "thumbnail_checker",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.PhotoSizeSelectLarge,
+            nameEn = "Thumbnail Checker",
+            nameEs = "Inspector de Miniaturas",
+            shortDescEn = "Inspect real resolution, 16:9 ratio, size, format, and safe zones.",
+            shortDescEs = "Comprueba resolución real, 16:9, peso, formato y zonas seguras.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            popularityOrder = 9,
+            newestOrder = 4,
+            relatedIds = listOf("image_compressor", "image_converter", "video_title_analyzer"),
+        ),
+        ToolDefinition(
+            id = "channel_comparator",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.CompareArrows,
+            nameEn = "Channel Comparator",
+            nameEs = "Comparador de Canales",
+            shortDescEn = "Compare subscribers, views, and videos with percentage deltas.",
+            shortDescEs = "Compara suscriptores, visitas y vídeos con diferencias en %.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.DEMO),
+            popularityOrder = 16,
+            newestOrder = 19,
+            relatedIds = listOf("channel_analyzer", "creator_growth_calc", "engagement_rate_calc"),
+        ),
+        ToolDefinition(
+            id = "creator_growth_calc",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.TrendingUp,
+            nameEn = "Creator Growth Calculator",
+            nameEs = "Calculadora de Crecimiento",
+            shortDescEn = "Estimate milestone timelines using current subs and growth rates.",
+            shortDescEs = "Estima fechas objetivo según tus suscriptores y ritmo de crecimiento.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 6,
+            newestOrder = 15,
+            relatedIds = listOf("channel_analyzer", "channel_comparator", "percentage_calculator"),
+        ),
+        ToolDefinition(
+            id = "video_title_analyzer",
+            category = ToolCategory.CREATOR,
+            icon = Icons.Rounded.Title,
+            nameEn = "Video Title Analyzer",
+            nameEs = "Analizador de Títulos",
+            shortDescEn = "Check length, word count, readability, keywords, and clarity tips.",
+            shortDescEs = "Evalúa longitud, palabras, legibilidad, palabras clave y consejos.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 7,
+            newestOrder = 11,
+            relatedIds = listOf("video_analyzer", "word_counter", "ai_title_generator"),
+        ),
+
+        // ─── AI TOOLS (5) — unconfigured placeholder state until later ───
+        ToolDefinition(
+            id = "ai_text_assistant",
+            category = ToolCategory.AI,
+            icon = Icons.Rounded.AutoAwesome,
+            nameEn = "AI Text Assistant",
+            nameEs = "Asistente de Texto IA",
+            shortDescEn = "Prompt workspace prepared for secure Gemini API configuration.",
+            shortDescEs = "Espacio de prompts preparado para configurar Gemini API.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 25,
+            newestOrder = 12,
+            relatedIds = listOf("ai_summarizer", "ai_idea_generator", "word_counter"),
+        ),
+        ToolDefinition(
+            id = "ai_idea_generator",
+            category = ToolCategory.AI,
+            icon = Icons.Rounded.Lightbulb,
+            nameEn = "AI Idea Generator",
+            nameEs = "Generador de Ideas IA",
+            shortDescEn = "Plan video and content prompts; awaits backend AI configuration.",
+            shortDescEs = "Prepara ideas de contenido; requiere configuración de API IA.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            popularityOrder = 26,
+            newestOrder = 6,
+            relatedIds = listOf("ai_title_generator", "ai_description_generator", "creator_growth_calc"),
+        ),
+        ToolDefinition(
+            id = "ai_description_generator",
+            category = ToolCategory.AI,
+            icon = Icons.Rounded.Description,
+            nameEn = "AI Description Generator",
+            nameEs = "Generador de Descripciones IA",
+            shortDescEn = "Draft structured description prompts; awaits Gemini API setup.",
+            shortDescEs = "Prepara descripciones para vídeos y posts; requiere API IA.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 27,
+            newestOrder = 14,
+            relatedIds = listOf("ai_title_generator", "post_char_counter", "social_bio_generator"),
+        ),
+        ToolDefinition(
+            id = "ai_title_generator",
+            category = ToolCategory.AI,
+            icon = Icons.Rounded.AutoFixHigh,
+            nameEn = "AI Title Generator",
+            nameEs = "Generador de Títulos IA",
+            shortDescEn = "Configure creative title prompts; requires API integration later.",
+            shortDescEs = "Prepara prompts para títulos creativos; requiere API externa.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 28,
+            newestOrder = 13,
+            relatedIds = listOf("video_title_analyzer", "ai_idea_generator", "ai_description_generator"),
+        ),
+        ToolDefinition(
+            id = "ai_summarizer",
+            category = ToolCategory.AI,
+            icon = Icons.Rounded.Summarize,
+            nameEn = "AI Summarizer",
+            nameEs = "Resumidor IA",
+            shortDescEn = "Prepare long text for concise summaries once AI API is linked.",
+            shortDescEs = "Prepara textos largos para resumir cuando se configure la API.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 29,
+            newestOrder = 16,
+            relatedIds = listOf("ai_text_assistant", "word_counter", "text_case_converter"),
+        ),
+
+        // ─── INTERNET DATA (5) ───
+        ToolDefinition(
+            id = "trend_explorer",
+            category = ToolCategory.INTERNET,
+            icon = Icons.Rounded.Insights,
+            nameEn = "Trend Explorer",
+            nameEs = "Explorador de Tendencias",
+            shortDescEn = "Category explorer prepared for external live trend sources.",
+            shortDescEs = "Panel preparado para conectar fuentes externas de tendencias.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 30,
+            newestOrder = 17,
+            relatedIds = listOf("trending_searches", "internet_statistics", "hashtag_research"),
+        ),
+        ToolDefinition(
+            id = "website_info",
+            category = ToolCategory.INTERNET,
+            icon = Icons.Rounded.Language,
+            nameEn = "Website Information",
+            nameEs = "Información Web",
+            shortDescEn = "Inspect URL structure and live public DNS records (A, MX, NS, TXT).",
+            shortDescEs = "Analiza URLs y consulta registros DNS públicos en tiempo real.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            isTrending = true,
+            popularityOrder = 8,
+            newestOrder = 3,
+            relatedIds = listOf("domain_checker", "qr_generator", "base64_converter"),
+        ),
+        ToolDefinition(
+            id = "domain_checker",
+            category = ToolCategory.INTERNET,
+            icon = Icons.Rounded.Dns,
+            nameEn = "Domain Checker",
+            nameEs = "Verificador de Dominios",
+            shortDescEn = "Validate domain syntax and check live DNS resolution signals.",
+            shortDescEs = "Valida sintaxis RFC y comprueba resolución DNS en vivo.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            popularityOrder = 13,
+            newestOrder = 5,
+            relatedIds = listOf("website_info", "qr_generator", "social_link_organizer"),
+        ),
+        ToolDefinition(
+            id = "internet_statistics",
+            category = ToolCategory.INTERNET,
+            icon = Icons.Rounded.Speed,
+            nameEn = "Internet Statistics",
+            nameEs = "Estadísticas de Internet",
+            shortDescEn = "Integration-ready dashboard slot for verified public datasets.",
+            shortDescEs = "Panel preparado para métricas públicas verificadas externas.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 32,
+            newestOrder = 25,
+            relatedIds = listOf("trend_explorer", "trending_searches", "website_info"),
+        ),
+        ToolDefinition(
+            id = "trending_searches",
+            category = ToolCategory.INTERNET,
+            icon = Icons.Rounded.TrendingUp,
+            nameEn = "Trending Searches",
+            nameEs = "Búsquedas Populares",
+            shortDescEn = "Region selector ready for external search trend API feeds.",
+            shortDescEs = "Selector de región listo para fuentes de búsquedas externas.",
+            badges = listOf(ToolBadge.SETUP, ToolBadge.BETA),
+            popularityOrder = 33,
+            newestOrder = 24,
+            relatedIds = listOf("trend_explorer", "internet_statistics", "hashtag_research"),
+        ),
+
+        // ─── WEB UTILITIES (12) — 100% real working tools ───
+        ToolDefinition(
+            id = "qr_generator",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.QrCode2,
+            nameEn = "QR Generator",
+            nameEs = "Generador QR",
+            shortDescEn = "Create custom QR codes and save or share crisp PNG images.",
+            shortDescEs = "Crea códigos QR personalizados y guarda o comparte en PNG.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 1,
+            newestOrder = 7,
+            relatedIds = listOf("social_link_organizer", "website_info", "color_converter"),
+        ),
+        ToolDefinition(
+            id = "word_counter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.FormatListNumbered,
+            nameEn = "Word Counter",
+            nameEs = "Contador de Palabras",
+            shortDescEn = "Count words, characters, sentences, paragraphs, and read time.",
+            shortDescEs = "Cuenta palabras, caracteres, frases, párrafos y lectura.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 4,
+            newestOrder = 21,
+            relatedIds = listOf("text_case_converter", "post_char_counter", "video_title_analyzer"),
+        ),
+        ToolDefinition(
+            id = "image_compressor",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Compress,
+            nameEn = "Image Compressor",
+            nameEs = "Compresor de Imágenes",
+            shortDescEn = "Compress photos on-device with live size reduction & export.",
+            shortDescEs = "Comprime imágenes en el dispositivo con ahorro real y descarga.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 2,
+            newestOrder = 2,
+            relatedIds = listOf("image_converter", "thumbnail_checker", "qr_generator"),
+        ),
+        ToolDefinition(
+            id = "image_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Image,
+            nameEn = "Image Converter",
+            nameEs = "Conversor de Imágenes",
+            shortDescEn = "Convert images cleanly between PNG, JPEG, and WebP formats.",
+            shortDescEs = "Convierte imágenes entre PNG, JPEG y WebP al instante.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            popularityOrder = 10,
+            newestOrder = 1,
+            relatedIds = listOf("image_compressor", "thumbnail_checker", "color_converter"),
+        ),
+        ToolDefinition(
+            id = "unit_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Straighten,
+            nameEn = "Unit Converter",
+            nameEs = "Conversor de Unidades",
+            shortDescEn = "Convert length, weight, temperature, and volume instantly.",
+            shortDescEs = "Convierte longitud, peso, temperatura y volumen al instante.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 15,
+            newestOrder = 27,
+            relatedIds = listOf("currency_converter", "percentage_calculator", "color_converter"),
+        ),
+        ToolDefinition(
+            id = "currency_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.CurrencyExchange,
+            nameEn = "Currency Converter",
+            nameEs = "Conversor de Monedas",
+            shortDescEn = "Live exchange rates from Frankfurter API with update date.",
+            shortDescEs = "Tipos de cambio reales (Frankfurter API) con fecha visible.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            popularityOrder = 11,
+            newestOrder = 8,
+            relatedIds = listOf("unit_converter", "percentage_calculator", "creator_growth_calc"),
+        ),
+        ToolDefinition(
+            id = "percentage_calculator",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Percent,
+            nameEn = "Percentage Calculator",
+            nameEs = "Calculadora de Porcentajes",
+            shortDescEn = "Compute X% of Y, % change, ratios, and markups fast.",
+            shortDescEs = "Calcula X% de Y, variación %, proporción y descuentos.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 17,
+            newestOrder = 28,
+            relatedIds = listOf("unit_converter", "currency_converter", "engagement_rate_calc"),
+        ),
+        ToolDefinition(
+            id = "text_case_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.TextFields,
+            nameEn = "Text Case Converter",
+            nameEs = "Conversor de Mayúsculas",
+            shortDescEn = "Switch text to UPPERCASE, lowercase, Title, or Sentence case.",
+            shortDescEs = "Transforma texto a MAYÚSCULAS, minúsculas, Título o Frase.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 19,
+            newestOrder = 29,
+            relatedIds = listOf("word_counter", "video_title_analyzer", "post_char_counter"),
+        ),
+        ToolDefinition(
+            id = "password_generator",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Key,
+            nameEn = "Password Generator",
+            nameEs = "Generador de Contraseñas",
+            shortDescEn = "Generate strong SecureRandom passwords; never stored anywhere.",
+            shortDescEs = "Crea contraseñas seguras con SecureRandom sin almacenarlas.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            isTrending = true,
+            popularityOrder = 3,
+            newestOrder = 10,
+            relatedIds = listOf("base64_converter", "json_formatter", "qr_generator"),
+        ),
+        ToolDefinition(
+            id = "color_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Palette,
+            nameEn = "Color Converter",
+            nameEs = "Conversor de Color",
+            shortDescEn = "Convert live swatches between HEX, RGB, and HSL formats.",
+            shortDescEs = "Convierte colores en vivo entre HEX, RGB y HSL.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 18,
+            newestOrder = 26,
+            relatedIds = listOf("image_converter", "qr_generator", "thumbnail_checker"),
+        ),
+        ToolDefinition(
+            id = "json_formatter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.DataObject,
+            nameEn = "JSON Formatter",
+            nameEs = "Formateador JSON",
+            shortDescEn = "Validate, prettify, and minify JSON payloads with error hints.",
+            shortDescEs = "Valida, formatea y minifica JSON con detalle de errores.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            popularityOrder = 12,
+            newestOrder = 9,
+            relatedIds = listOf("base64_converter", "password_generator", "website_info"),
+        ),
+        ToolDefinition(
+            id = "base64_converter",
+            category = ToolCategory.UTILITIES,
+            icon = Icons.Rounded.Code,
+            nameEn = "Base64 Converter",
+            nameEs = "Conversor Base64",
+            shortDescEn = "Encode and decode UTF-8 strings cleanly with validation.",
+            shortDescEs = "Codifica y decodifica cadenas UTF-8 con validación.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 20,
+            newestOrder = 30,
+            relatedIds = listOf("json_formatter", "password_generator", "text_case_converter"),
+        ),
+
+        // ─── SOCIAL TOOLS (6) ───
+        ToolDefinition(
+            id = "social_profile_analyzer",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.PersonSearch,
+            nameEn = "Social Profile Analyzer",
+            nameEs = "Analizador de Perfil Social",
+            shortDescEn = "Parse profile handles; private metrics need authorized APIs.",
+            shortDescEs = "Analiza usuarios; las métricas privadas requieren API oficial.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.SETUP),
+            popularityOrder = 31,
+            newestOrder = 23,
+            relatedIds = listOf("engagement_rate_calc", "social_bio_generator", "social_link_organizer"),
+        ),
+        ToolDefinition(
+            id = "hashtag_research",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.Tag,
+            nameEn = "Hashtag Research",
+            nameEs = "Creador de Hashtags",
+            shortDescEn = "Build and organize clean hashtag sets from your keywords.",
+            shortDescEs = "Crea y organiza grupos de hashtags a partir de tus palabras.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 22,
+            newestOrder = 18,
+            relatedIds = listOf("post_char_counter", "social_bio_generator", "engagement_rate_calc"),
+        ),
+        ToolDefinition(
+            id = "engagement_rate_calc",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.Transform,
+            nameEn = "Engagement Rate Calculator",
+            nameEs = "Calculadora de Engagement",
+            shortDescEn = "Calculate ER by followers, reach, or impressions accurately.",
+            shortDescEs = "Calcula engagement por seguidores, alcance o impresiones.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.POPULAR),
+            popularityOrder = 21,
+            newestOrder = 31,
+            relatedIds = listOf("creator_growth_calc", "channel_comparator", "percentage_calculator"),
+        ),
+        ToolDefinition(
+            id = "social_bio_generator",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.Badge,
+            nameEn = "Social Media Bio Generator",
+            nameEs = "Generador de Bio Social",
+            shortDescEn = "Structured non-AI template composer with platform limit bars.",
+            shortDescEs = "Compositor por plantillas (sin IA) con límite de caracteres.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 23,
+            newestOrder = 32,
+            relatedIds = listOf("post_char_counter", "social_link_organizer", "hashtag_research"),
+        ),
+        ToolDefinition(
+            id = "post_char_counter",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.EditNote,
+            nameEn = "Post Character Counter",
+            nameEs = "Contador para Posts",
+            shortDescEn = "Check character limits across X, IG, LinkedIn, TikTok & more.",
+            shortDescEs = "Verifica límites en X, IG, LinkedIn, TikTok, Threads y YT.",
+            badges = listOf(ToolBadge.FREE),
+            popularityOrder = 24,
+            newestOrder = 33,
+            relatedIds = listOf("word_counter", "text_case_converter", "hashtag_research"),
+        ),
+        ToolDefinition(
+            id = "social_link_organizer",
+            category = ToolCategory.SOCIAL,
+            icon = Icons.Rounded.Link,
+            nameEn = "Social Media Link Organizer",
+            nameEs = "Organizador de Enlaces",
+            shortDescEn = "Save, reorder, copy, and launch all your social bio links.",
+            shortDescEs = "Guarda, ordena, copia y abre todos tus enlaces sociales.",
+            badges = listOf(ToolBadge.FREE, ToolBadge.NEW),
+            isRecentlyAdded = true,
+            popularityOrder = 15,
+            newestOrder = 34,
+            relatedIds = listOf("qr_generator", "social_bio_generator", "domain_checker"),
+        ),
+    )
+
+    private val byId = allTools.associateBy { it.id }
+
+    fun findById(id: String): ToolDefinition? = byId[id]
+
+    fun byCategory(category: ToolCategory): List<ToolDefinition> =
+        allTools.filter { it.category == category }
+
+    fun countByCategory(category: ToolCategory): Int =
+        allTools.count { it.category == category }
+
+    val trendingTools: List<ToolDefinition>
+        get() = allTools.filter { it.isTrending }.sortedBy { it.popularityOrder }
+
+    val recentlyAddedTools: List<ToolDefinition>
+        get() = allTools.filter { it.isRecentlyAdded }.sortedBy { it.newestOrder }
+
+    fun relatedTools(tool: ToolDefinition): List<ToolDefinition> =
+        tool.relatedIds.mapNotNull { byId[it] }
+}

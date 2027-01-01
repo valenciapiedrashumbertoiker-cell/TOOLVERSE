@@ -1,0 +1,6 @@
+{
+  "name": "TOOLVERSE",
+  "description": "Your universe of tools — bilingual digital toolkit with 34 creator, AI-ready, internet data, web utility, and social tools synced via Google Sign-In.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
